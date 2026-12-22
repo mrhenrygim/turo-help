@@ -1,0 +1,17 @@
+.photo{border:1px solid #e3e1ee;border-radius:18px;padding:14px;margin:17px 0;background:#f8f7ff;text-align:center}
+.photo figcaption{font-size:.96rem;color:#59516f;margin-bottom:10px;font-weight:650}
+.photo strong{display:block;margin:12px auto 1px;font-size:1.12rem;line-height:1.5}
+.crop{display:block;position:relative;overflow:hidden;background:#f0eef9;border-radius:10px}
+.crop img,.crop i{position:absolute;max-width:none;display:block}
+.crop i{border:3px solid #ffdd30;border-radius:8px;box-shadow:0 0 0 2px #21163b,0 0 0 4000px #140a2b26}
+.photo details{margin:12px auto 0;padding:0;background:white}
+.photo summary{padding:12px 5px;color:#4e33c0;font-size:1.02rem}
+.photo details .crop{border-radius:0 0 12px 12px}
+.photo:has(img[src*="step-"]) .crop{background:#141522}
+.photo.tiny{max-width:290px;margin-inline:auto}
+.guide .intro,.guide .box li,.guide .answer,.guide .tip,.guide .small,.guide .row p,.guide details p{font-size:1.1rem;line-height:1.62}
+.guide .btn,.guide .row strong{font-size:1.17rem}
+.guide .btn,.guide .answer,.guide .small,.guide .previous{min-height:52px}
+a:focus,button:focus,summary:focus,input:focus{outline:4px solid #321a91;outline-offset:3px;box-shadow:0 0 0 4px #ffdf40}
+@media(max-width:480px){.photo{padding:10px}.guide .intro,.guide .box li{font-size:1.1rem}.photo .crop i{border-width:2px}.guide .address{flex-wrap:wrap}.guide .address span{font-size:1.1rem}}
+@media(min-width:1500px){html{font-size:19px}.guide{max-width:800px}}
