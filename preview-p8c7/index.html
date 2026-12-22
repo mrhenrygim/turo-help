@@ -21,7 +21,7 @@ dialog{background:#1c1926;border:1px solid #ffffff2e;color:white;border-radius:2
 #songs .trySong{position:relative;z-index:1;--tap-x:22px;--hand-w:35px}
 .tryTip{position:absolute;z-index:2;top:-12px;right:calc(var(--tap-x) + 16px);display:inline-flex;align-items:center;justify-content:center;padding:0 10px;height:20px;background:linear-gradient(108deg,#6233d5,#8a40ec);color:white;border-radius:12px 12px 4px 12px;font-size:12px;letter-spacing:-.04em;font-weight:750;line-height:1;white-space:nowrap;pointer-events:auto;transform-origin:90% 100%;filter:drop-shadow(0 3px 3px #34116454) drop-shadow(0 1px 1px #38116438);animation:tryFloat 1.58s ease-in-out infinite}
 .tryTip:after{content:'';position:absolute;right:3px;bottom:-3px;width:7px;height:5px;background:#8840ea;clip-path:polygon(0 0,100% 0,100% 100%)}
-@keyframes tryFloat{0%,58%,100%{transform:translate3d(0,-4px,0) scale(.99)}17%,43%{transform:translate3d(0,0,0) scale(1.02)}30%{transform:translate3d(0,-5px,0) scale(.97)}75%{transform:translate3d(0,-6px,0) scale(.955)}90%{transform:translate3d(0,-4px,0) scale(.985)}}
+@keyframes tryFloat{0%,58%,100%{transform:translateY(-2px)}17%,43%{transform:translateY(0)}30%,75%{transform:translateY(-4px)}}
 .tryHand{position:absolute;z-index:3;pointer-events:auto;top:calc(50% - 48px);right:calc(var(--tap-x) - var(--hand-w)/2);width:var(--hand-w);height:41px;transform-origin:50% 95%;animation:tryTap 1.58s cubic-bezier(.35,0,.35,1) infinite;filter:drop-shadow(0 3px 2px #52278a4d)}.tryHand svg{width:100%;height:100%;stroke:#4b257a;fill:white;stroke-width:1.9}.trySong:after{content:'';pointer-events:none;position:absolute;top:50%;right:var(--tap-x);width:22px;height:22px;margin-top:-11px;margin-right:-11px;border:1.5px solid #9962ff;border-radius:50%;animation:tryRipple 1.58s ease-out infinite}
 @media(max-width:1100px){#songs .trySong{--tap-x:18px;--hand-w:32px}}@media(max-width:370px){#songs .trySong{--tap-x:15px;--hand-w:26px}.tryTip{height:17px;font-size:11px;top:-10.5px;padding:0 8px}.tryHand{top:calc(50% - 43px)}}
 @keyframes tryTap{0%,58%,100%{transform:translateY(-5px) rotate(8deg)}17%,43%{transform:translateY(7px) rotate(-3deg) scale(.92)}30%{transform:translateY(-3px) rotate(5deg)}}@keyframes tryRipple{0%,14%,39%,43%,78%,100%{opacity:0;transform:scale(.85)}17%,45%{opacity:.95;transform:scale(1)}38%,77%{opacity:0;transform:scale(1.65)}}
@@ -47,11 +47,13 @@ dialog{background:#1c1926;border:1px solid #ffffff2e;color:white;border-radius:2
 /* Floating prompt: keep song rows in place */
 #songs{overflow-x:hidden}
 #songs .trySong{--hand-w:50px}
-.tryTip{font-size:16px;font-weight:800;line-height:1;height:31px;padding-inline:14px;top:-17px;right:calc(var(--tap-x) + 21px);border-radius:18px 18px 4px 18px;filter:drop-shadow(0 5px 5px #38146448) drop-shadow(0 1px 1px #38116428)}
+.tryTip{font-size:16px;font-weight:800;line-height:1;height:31px;padding-inline:14px;top:-23px;right:calc(var(--tap-x) + 21px);border-radius:18px 18px 4px 18px;filter:drop-shadow(0 5px 5px #38146448) drop-shadow(0 1px 1px #38116428)}
 .tryTip:after{width:10px;height:7px;bottom:-5px}
 .tryHand{height:calc(var(--hand-w)*1.15);top:calc(50% - var(--hand-w)*1.15 - 5px)}
-#songs .choice:has(+ .trySong) .metadata{align-self:flex-start}
-#songs .choice:has(+ .trySong) .metadata small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#songs .choice:has(+ .trySong) .metadata{align-self:flex-start;transform:translateY(-3px);padding-bottom:10px}
+#songs .choice:has(+ .trySong) .metadata b{line-height:17px}
+#songs .trySong .metadata{transform:translateY(4px)}
+#songs .choice:has(+ .trySong) .metadata small{margin-top:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pricebox .btn{margin-top:24px;min-width:66%;padding-inline:34px}
 .cost small{margin:9px 0 0;font-size:.79rem;color:#b5acc7;letter-spacing:-.02em}
 @media(max-width:1100px){#songs .trySong{--hand-w:45px}.panels p{gap:6px;font-size:clamp(.88rem,1.55vw,1.06rem)}}
@@ -74,7 +76,7 @@ dialog{background:#1c1926;border:1px solid #ffffff2e;color:white;border-radius:2
 .panels li:first-child p{font-size:clamp(.94rem,4.1vw,1.1rem)}
 #demo{padding-top:54px}
 }
-@media(max-width:370px){#songs .trySong{--hand-w:40px}.tryTip{font-size:14px;padding:0 11px;height:28px;top:-16px;right:calc(var(--tap-x) + 18px)}.hero .ctas .btn{font-size:4.7vw}.panels p{gap:4px;font-size:3.7vw}.pricebox{padding-inline:17px}}
+@media(max-width:370px){#songs .trySong{--hand-w:40px}.tryTip{font-size:14px;padding:0 11px;height:27px;top:-21px;right:calc(var(--tap-x) + 18px)}.hero .ctas .btn{font-size:4.7vw}.panels p{gap:4px;font-size:3.7vw}.pricebox{padding-inline:17px}}
 
 </style><script>
 (function(){
