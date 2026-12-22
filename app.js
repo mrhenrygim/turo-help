@@ -1,4 +1,4 @@
-const app=document.querySelector('#app'), login='https://player.turomusic.live/player/login', chat='https://pf.kakao.com/_NFGvn/chat', manual='https://player.turomusic.live/manual', key='turo-guide-2';
+const app=document.querySelector('#app'), login='https://player.turomusic.live/player/login', chat='https://pf.kakao.com/_NFGvn/chat', key='turo-guide-2';
 const paths={
 wave:'M2 10v4m5-9v14M12 2v20m5-16v12m5-8v4',
 music:'M9 18V6l12-3v12M9 10l12-3M9 18a3.5 2.75 0 1 1-7 0 3.5 2.75 0 0 1 7 0ZM21 15a3.5 2.75 0 1 1-7 0 3.5 2.75 0 0 1 7 0Z',
@@ -57,11 +57,11 @@ music('music',1,'어떤 기기로 음악을 트시나요?','매장 스피커에 
 music('beam',1,'빔프로젝터에 무엇을 연결했나요?','영상을 보내는 기기에서 플레이어를 여세요.',list(['pc','pc','노트북이나 PC','HDMI로 연결하고 화면 복제를 선택하세요.'],['box','box','셋톱박스','셋톱박스 리모컨으로 앱을 여세요.'],['tv','beam','빔프로젝터만 사용해요','자체 브라우저가 있는 모델'],['tablet','tablet','태블릿이나 휴대폰','화면 미러링을 지원하는 경우'])+tip('화면만 나오고 소리가 안 들리면 연결한 기기의 소리 출력을 매장 스피커로 바꿔주세요.'),'music');
 for(const [id,[name,i,s1,s2]] of Object.entries(devices)){
  const tv=id==='tv'||id==='box';
- music(id,2,name+'에서 브라우저를 여세요',tv?'리모컨과 가입한 휴대폰을 준비해주세요.':'지금 도우미를 보는 휴대폰은 옆에 두고 매장 기기에서 진행해도 돼요.',
+ music(id,2,name+'에서 브라우저를 여세요',tv?'리모컨과 가입한 휴대폰을 준비해주세요.':'지금 매뉴얼을 보는 휴대폰은 옆에 두고 매장 기기에서 진행해도 돼요.',
  steps(s1,s2,'브라우저 맨 위 <b>주소창</b>에 아래 주소를 입력하세요.')+address(tv)+
  (tv?tip('첫 화면에서 ‘무료로 시작하기’를 누르세요. 회원가입 화면이 나와도 새로 가입할 필요는 없어요.'):'')+player+
  btn(tv?'tvlogin':'login',tv?'TV 로그인 방법 보기':'로그인 방법 보기')+
- (tv?btn('pc','브라우저가 없어요 · PC로 연결하기','answer')+btn(manual+'#projector-manual','셋톱박스 브라우저 설치 사진 보기','small'):extra('휴대폰에서 주소를 복사하면 PC에 뜨나요?','복사한 주소는 이 기기에 저장돼요. 매장 PC에서 직접 입력하거나 본인에게 링크를 보내 PC에서 열어주세요.')),'music')
+ (tv?btn('pc','브라우저가 없어요 · PC로 연결하기','answer')+btn('tvstore','셋톱박스 브라우저 설치 사진 보기','small'):extra('휴대폰에서 주소를 복사하면 PC에 뜨나요?','복사한 주소는 이 기기에 저장돼요. 매장 PC에서 직접 입력하거나 본인에게 링크를 보내 PC에서 열어주세요.')),'music')
 }
 music('login',3,'가입할 때 어떤 방법을 쓰셨나요?','매장에서도 휴대폰으로 가입한 계정을 그대로 사용하세요.',list(['kakao','chat','카카오로 가입했어요','','yellow'],['email','mail','이메일로 가입했어요'],['tvlogin','qr','화면에 로그인 QR을 띄우고 싶어요','TV 셋탑 버튼이 보이는 경우','mint'])+btn('listen','이미 플레이어가 열렸어요','answer')+player,'music');
 music('kakao',3,'카카오로 로그인하세요','휴대폰에서 가입할 때 사용한 카카오 계정을 확인하세요.',photo('login','노란색 카카오로 로그인',[1280,720,404,459,458,110],[421,502,424,50])+steps('사장님 로그인 화면에서 <b>카카오로 로그인</b>을 누르세요.','카카오 화면에서 가입한 계정으로 로그인하고, 인증 요청이 오면 매장 기기에서 시작한 요청인지 확인하세요.','플레이어에 표시된 매장 이름을 확인하세요. 다른 매장이면 계정을 다시 확인해주세요.')+btn('listen','우리 매장이 보여요')+btn('tvlogin','키보드 없이 QR로 로그인하기','answer')+player,'login');
@@ -176,7 +176,7 @@ qrpage('sticker',2,'우리 매장 QR 스티커 신청하기','신청은 매장 �
 qrpage('print',2,'메뉴판용 QR을 인쇄하세요','먼저 한 장만 인쇄해 휴대폰으로 찍어보세요.',example(true)+downloadPhoto('menu')+steps('매장 플레이어의 <b>손님 QR</b>에서 <b>메뉴판용 QR 이미지</b>를 찾으세요.','<b>무료 다운로드</b>로 받은 이미지를 열고 인쇄하세요. QR 가장자리 흰 여백이 잘리지 않게 원본 비율을 유지하세요.','테이블 위나 메뉴판에 놓고 앉은 자리에서 그림자나 반사가 생기지 않는지 확인하세요.')+btn('test','인쇄한 QR 테스트하기')+player,'qr');
 qrpage('display',2,'대기화면에 QR을 띄워보세요','이미지나 사이니지 화면을 따로 표시할 수 있는 매장에 알맞아요.',example(true)+downloadPhoto('screen')+steps('플레이어에서 <b>손님 QR</b>을 누르고 <b>대기화면용 이미지</b>를 찾으세요.','화면에 맞는 해상도를 골라 <b>무료 다운로드</b>를 누르세요.','TV 사진 보기나 사이니지 관리 화면에서 저장한 이미지를 표시하세요. 멀리서도 스캔할 수 있는지 확인하세요.')+tip('TV 한 대에서 음악을 재생하면 사진 앱을 여는 순간 재생이 멈출 수 있어요. 이 경우 음악을 계속 틀고 테이블용 QR을 인쇄하세요.')+btn('test','화면에서 QR 테스트하기')+btn('print','테이블용으로 인쇄하기','answer')+player,'qr');
 qrpage('test',3,'손님처럼 한 곡 신청해보세요','실제 대기열에 곡이 들어가니 영업 준비 중에 해보세요.',steps('매장 플레이어를 켠 채 휴대폰 카메라로 <b>손님용 QR</b>을 찍으세요. 매장 이름이 맞는지 확인하세요.','곡명이나 가수를 두 글자 이상 입력하고 검색하세요. 원하는 곡의 일반 신청을 선택하세요. 유료 우선예약은 필요 없어요.','<b>신청 완료!</b>가 뜨면 매장 플레이어의 대기열을 확인하세요. 차례가 왔을 때 스피커에서 노래가 들리면 끝이에요.')+btn('done','신청곡이 재생됐어요')+btn('queue','신청곡이 나오지 않아요','answer'),'qr');
-qrpage('done',3,'우리 매장도 신청곡 준비 완료!','다음 영업일에는 매장 기기에서 플레이어를 열고 소리가 나오는지 확인하면 돼요.',glyph('check','mint')+btn('home','도우미 처음으로')+player,'test');
+qrpage('done',3,'우리 매장도 신청곡 준비 완료!','다음 영업일에는 매장 기기에서 플레이어를 열고 소리가 나오는지 확인하면 돼요.',glyph('check','mint')+btn('home','매뉴얼 처음으로')+player,'test');
 page('sound','문제 해결',1,2,'어디에서 막히셨나요?','지금 매장 화면에 해당하는 항목을 선택하세요.',list(['silent','sound','영상은 나오는데 소리가 안 나요','','peach'],['stopped','play','영상이 멈췄어요'],['playlist','music','재생할 곡이 없어요'],['queue','qr','신청곡이 나오지 않아요','', 'mint'],['login','keys','로그인이 안 돼요']));
 const fix=(id,title,items,next,label)=>page(id,'문제 해결',2,2,title,'하나씩 확인하고 해결된 항목을 체크해보세요.', '<div class="checklist">'+items.map(t=>'<label class="check"><input type="checkbox"><span>'+t+'</span></label>').join('')+'</div>'+btn(next,label)+btn('sound','다른 문제 확인하기','answer'),'sound');
 fix('silent','소리가 나오는 기기를 확인하세요',['영상의 스피커 아이콘과 브라우저 탭의 음소거를 모두 해제하세요.','스피커와 앰프 전원이 켜졌는지 보고, 연결된 케이블에 맞는 입력을 선택하세요.','PC는 작업 표시줄의 소리 설정에서, TV는 설정의 소리 출력에서 매장 스피커를 고르세요. HDMI를 연결하면 출력이 TV나 빔프로젝터로 바뀔 수 있어요.','블루투스라면 손님 휴대폰 등 다른 기기에 연결되어 있지 않은지 확인하세요.','기기와 스피커 볼륨을 낮은 상태에서 조금씩 높여보세요.'],'heard','이제 소리가 들려요');
@@ -216,7 +216,7 @@ tv('tvopen',2,'인터넷 앱을 실행하세요','지구본이나 인터넷 앱�
 for(const id of ['tvgoogle']){
  const google=id==='tvgoogle';
  tv(id,2,google?'앱 검색을 열어주세요':'Play 스토어를 열어주세요',google?'Google TV 홈에서 앱을 선택하고 앱 검색을 열어주세요. 검색 또는 돋보기 아이콘도 사용할 수 있어요.':'방향키로 Play 스토어를 선택하고 확인을 누르세요. 스토어 안에서 돋보기 모양을 찾으세요.',
- remote('ok','확인',google?'Google TV · 앱':'Play 스토어',['검색','추천 앱'])+steps('검색창을 열고 <b>브라우저</b>를 입력하세요. 음성 검색을 지원하면 마이크 버튼을 누르고 “브라우저”라고 말해도 돼요.','검색 결과에서 TV용 웹 브라우저를 선택하세요. 앱 이름과 제공자, 비용을 확인하세요.')+btn('tvinstall','브라우저를 찾았어요')+btn('tvnone','검색 결과나 설치 버튼이 없어요','answer')+btn(manual+'#projector-manual','공식 매뉴얼에서 설치 사진 보기','small'),'tvapps')
+ remote('ok','확인',google?'Google TV · 앱':'Play 스토어',['검색','추천 앱'])+steps('검색창을 열고 <b>브라우저</b>를 입력하세요. 음성 검색을 지원하면 마이크 버튼을 누르고 “브라우저”라고 말해도 돼요.','검색 결과에서 TV용 웹 브라우저를 선택하세요. 앱 이름과 제공자, 비용을 확인하세요.')+btn('tvinstall','브라우저를 찾았어요')+btn('tvnone','검색 결과나 설치 버튼이 없어요','answer')+btn('tvsearch','Play 스토어 검색 사진 보기','small'),'tvapps')
 }
 tv('tvinstall',2,'브라우저 앱을 선택하세요','선택한 앱에 ‘열기’가 이미 보이면 설치를 건너뛰세요.',photo(3,'사진에서는 왼쪽의 파란 지구본이 기본 웹 브라우저예요',[1280,720,0,0,1280,620])+steps('사진과 같은 앱이 보이면 먼저 선택하세요. 앱 제공자와 비용을 확인하고 무료 앱의 <b>설치</b>에 테두리를 맞추고 가운데 확인을 누르세요.','다운로드가 끝나면 <b>열기</b>를 선택하세요. 홈의 앱 목록에서도 찾을 수 있어요.')+btn('tvaddress','브라우저가 열렸어요')+btn('tvnone','설치가 안 돼요','answer'),'tvapps');
 tv('tvnone',2,'인터넷 앱이 없는 기기도 있어요','통신사나 모델에 따라 웹 브라우저 설치가 제한될 수 있어요.',list(['tvbrand','tv','TV 자체 앱으로 전환','통신사 리모컨 대신 TV 리모컨의 홈을 눌러보세요.'],['hdmi','pc','노트북을 HDMI로 연결','TV나 빔프로젝터에 인터넷 앱이 없어도 돼요.'],['tablet','tablet','태블릿을 스피커에 직접 연결','화면 없이 음악만 틀 때'])+tip('기기 모델명과 홈 화면 사진을 카카오톡으로 보내주시면 상담에 도움이 돼요. 계정 정보와 로그인 QR은 가려주세요.'),'tvapps');
@@ -248,7 +248,7 @@ document.addEventListener('keydown',e=>{
 });
 function home(){
 const last=own(pages,saved)?pages[saved]:null;
-return `<section class="hero"><div><div class="tag">${icon('wave')}매장 시작 도우미</div><h1>사장님, 어디까지<br>하셨나요?</h1></div><img src="vinyl.svg" alt=""></section>
+return `<section class="hero"><div><div class="tag">${icon('wave')}공식 사용 매뉴얼</div><h1>사장님, 어디까지<br>하셨나요?</h1></div><img src="vinyl.svg" alt=""></section>
 ${last?btn(saved,icon('play')+' 이어서 보기 <span>'+last.group+' · '+last.n+'/'+last.total+'</span>'+icon('next','tail'),'resume'):''}
 <div class="grid">${card('music','music','매장에서 음악 틀기','기기 연결부터 첫 곡 재생까지','','choice')}${card('qr','qr','손님 신청곡 QR 설치','테이블오더 등록부터 인쇄까지','mint','choice')}</div>
 <a class="tvstart" href="#tvremote">${icon("tv")}TV · 셋톱박스 · 빔 리모컨 가이드${icon("next","tail")}</a><a class="tvstart" href="#playlist">${icon("list")}기본 재생목록 설정하기${icon("next","tail")}</a><h2>이런 도움이 필요하세요?</h2><div class="tools">${[['sound','sound','소리가 안 나요','peach'],['sticker','sticker','무료 스티커 신청','amber'],[chat,'chat','카카오톡 문의','yellow']].map(([u,i,l,c])=>`<a ${url(u)}>${glyph(i,c)}${l}${icon('next','tail')}</a>`).join('')}</div>`}
@@ -260,7 +260,7 @@ function render(){
  <div class="progress">${Array.from({length:p.total},(_,j)=>'<i class="'+(j<p.n?'on':'')+'"></i>').join('')}</div>
  <h1>${p.title}</h1><p class="intro">${p.intro}</p>${p.body}${help}</article>`;
  }else app.innerHTML=home();
- document.title=(p?p.title:'매장 시작 도우미')+' | 틀어주세요';window.scrollTo(0,0);app.focus({preventScroll:true})
+ document.title=(p?p.title:'공식 사용 매뉴얼')+' | 틀어주세요';window.scrollTo(0,0);app.focus({preventScroll:true})
 }
 let timer;
 async function copy(data){
